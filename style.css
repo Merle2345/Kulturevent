@@ -1,0 +1,567 @@
+/* ==========================
+   ROOT
+========================== */
+
+:root {
+    --dunkel: #0B3D2E;
+    --hell: #FFF4F8;
+    --akzent-1: #FF4FA3;
+    --akzent-2: #3DDC84;
+
+    --container: 1400px;
+    --radius: 8px;
+    --transition: 0.3s ease;
+}
+
+/* ==========================
+   RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--hell);
+    color: var(--dunkel);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ==========================
+   TYPOGRAPHY
+========================== */
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.9;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.tag {
+    color: var(--akzent-2);
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    max-width: 650px;
+    font-size: 1.2rem;
+    margin: 2rem 0;
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--dunkel);
+
+    padding: 1.5rem 8%;
+}
+
+.logo {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--akzent-2);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero {
+    min-height: 90vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 6rem 8%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dunkel) 70%,
+            var(--akzent-1) 70%
+        );
+}
+
+.hero-content {
+    max-width: 900px;
+    color: white;
+}
+
+.hero-small {
+    padding: 7rem 8%;
+    background: var(--dunkel);
+    color: white;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn {
+    display: inline-block;
+
+    padding: 1rem 2.5rem;
+
+    background: var(--akzent-1);
+
+    color: white;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--akzent-2);
+    color: var(--dunkel);
+    transform: translateY(-3px);
+}
+
+/* ==========================
+   GRID SECTION
+========================== */
+
+.grid-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+
+    gap: 5rem;
+
+    padding: 6rem 8%;
+
+    border-top: 2px solid rgba(11, 61, 46, 0.15);
+}
+
+.section-title h2 {
+    position: sticky;
+    top: 120px;
+}
+
+.section-content {
+    max-width: 800px;
+}
+
+/* ==========================
+   HIGHLIGHTS
+========================== */
+
+.highlight {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 2rem;
+
+    padding: 0 8% 6rem;
+}
+
+.highlight-box {
+    background: var(--dunkel);
+
+    color: white;
+
+    padding: 2.5rem;
+
+    border-left: 10px solid var(--akzent-1);
+
+    transition: var(--transition);
+}
+
+.highlight-box:hover {
+    transform: translateY(-6px);
+}
+
+.highlight-box h2 {
+    font-size: 3rem;
+    margin-bottom: .5rem;
+}
+
+.highlight-box p {
+    color: var(--akzent-2);
+}
+
+/* ==========================
+   BENEFITS
+========================== */
+
+.benefits {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 2rem;
+
+    padding: 6rem 8%;
+}
+
+.benefit-card {
+    background: white;
+
+    padding: 2rem;
+
+    border-top: 8px solid var(--akzent-1);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.05);
+
+    transition: var(--transition);
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+.benefit-card h3 {
+    color: var(--dunkel);
+}
+
+/* ==========================
+   TESTIMONIALS
+========================== */
+
+.testimonials {
+    padding: 6rem 8%;
+    background: white;
+}
+
+.testimonials h2 {
+    margin-bottom: 3rem;
+}
+
+.testimonial {
+    margin-bottom: 2rem;
+
+    padding: 2rem;
+
+    border-left: 8px solid var(--akzent-2);
+
+    background: var(--hell);
+}
+
+.testimonial span {
+    font-weight: 700;
+    color: var(--dunkel);
+}
+
+/* ==========================
+   CTA
+========================== */
+
+.cta {
+    background: var(--akzent-2);
+
+    color: var(--dunkel);
+
+    text-align: center;
+
+    padding: 7rem 8%;
+}
+
+.cta h2 {
+    margin-bottom: 1rem;
+}
+
+.cta p {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+
+/* ==========================
+   FORM
+========================== */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 1rem;
+
+    border: 2px solid var(--dunkel);
+
+    background: white;
+
+    font-size: 1rem;
+
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--akzent-1);
+}
+
+.contact-form button {
+    width: fit-content;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer {
+    background: #061f17;
+
+    color: white;
+
+    padding: 5rem 8% 2rem;
+}
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 3rem;
+}
+
+.footer h3,
+.footer h4 {
+    margin-bottom: 1rem;
+}
+
+.footer ul li {
+    margin-bottom: .75rem;
+}
+
+.footer a {
+    color: white;
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    color: var(--akzent-2);
+}
+
+.footer-bottom {
+    margin-top: 4rem;
+
+    border-top:
+        1px solid rgba(255,255,255,0.2);
+
+    padding-top: 2rem;
+
+    text-align: center;
+
+    font-size: .9rem;
+
+    opacity: .85;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+.hero-content,
+.grid-section,
+.benefits,
+.highlight,
+.testimonials,
+.cta {
+    animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--hell);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--akzent-1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dunkel);
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 950px) {
+
+    .grid-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .section-title h2 {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        background: var(--dunkel);
+
+        flex-direction: column;
+
+        padding: 2rem;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    h1 {
+        font-size: 4rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 5rem 8%;
+    }
+
+    .hero-small {
+        padding: 5rem 8%;
+    }
+
+    .highlight-box h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .hero,
+    .hero-small,
+    .grid-section,
+    .benefits,
+    .testimonials,
+    .footer,
+    .cta {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
